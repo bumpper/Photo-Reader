@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>Photo-Reader - Advanced PDF Slideshow Viewer | Multi-Page PDF Display Tool</title>
+    <meta name="description" content="Photo-Reader is a powerful web-based PDF slideshow viewer with multi-page display, fullscreen presentation mode, customizable timing, and visual overlays. Perfect for presentations, document review, and PDF navigation.">
+    <meta name="keywords" content="PDF viewer, PDF slideshow, document viewer, presentation tool, multi-page PDF, fullscreen PDF, PDF navigation, document slideshow, PDF reader, web PDF viewer">
+    <meta name="author" content="Photo-Reader">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph Meta Tags for Social Media -->
+    <meta property="og:title" content="Photo-Reader - Advanced PDF Slideshow Viewer">
+    <meta property="og:description" content="Powerful web-based PDF slideshow viewer with multi-page display, fullscreen presentation mode, and customizable timing controls.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://radius.center/photo-reader/">
+    <meta property="og:site_name" content="Photo-Reader">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Photo-Reader - Advanced PDF Slideshow Viewer">
+    <meta name="twitter:description" content="Powerful web-based PDF slideshow viewer with multi-page display and fullscreen presentation mode.">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://radius.center/photo-reader/">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Preload Critical Resources -->
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" as="script">
+    
+    <!-- PDF.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Photo-Reader",
+        "description": "Advanced PDF slideshow viewer with multi-page display, fullscreen presentation mode, and customizable timing controls.",
+        "url": "https://radius.center/photo-reader/",
+        "applicationCategory": "DocumentViewer",
+        "operatingSystem": "Web Browser",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "featureList": [
+            "PDF slideshow presentation",
+            "Multi-page viewing (1, 2, or 3 pages)",
+            "Fullscreen presentation mode",
+            "Customizable timing intervals",
+            "Visual overlay markers",
+            "Audio tone generation",
+            "Keyboard controls",
+            "Scrollable PDF preview"
+        ]
+    }
+    </script>
+</head>
+<body>
+    <!-- Skip to main content link for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <div class="container">
+        <!-- Header with semantic markup -->
+        <header class="control-bar" role="banner">
+            <h1 class="visually-hidden">Photo-Reader - PDF Slideshow Viewer</h1>
+            <div class="control-group">
+                <button id="openBtn" class="btn">Open</button>
+                <input type="file" id="fileInput" accept=".pdf" style="display: none;">
+            </div>
+            
+            <div class="control-group">
+                <select id="preloaded">
+                    <option value="">Preloaded PDF</option>
+                    <option value="./english_dictionary.pdf">English Dictionary</option>
+                </select>
+            </div>
+            
+            <div class="control-group">
+                <label for="pageView">Pages:</label>
+                <select id="pageView">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                </select>
+            </div>
+            
+            <div class="control-group">
+                <label>
+                    <input type="checkbox" id="centerDot"> Center Dot
+                </label>
+            </div>
+            
+            <div class="control-group">
+                <label>
+                    <input type="checkbox" id="cornerCircles"> Corner Circles
+                </label>
+            </div>
+            
+            <div class="control-group">
+                <label for="startPage">Start Page:</label>
+                <input type="number" id="startPage" min="1" value="1" class="page-input">
+            </div>
+            
+            <div class="control-group">
+                <label for="endPage">End Page:</label>
+                <input type="number" id="endPage" min="1" value="1" class="page-input">
+            </div>
+            
+            <div class="control-group">
+                <label for="interval">Interval (s):</label>
+                <input type="number" id="interval" min="0.1" max="60" step="0.1" value="0.2" class="interval-input">
+            </div>
+            
+            <div class="control-group">
+                <label>
+                    <input type="checkbox" id="audioEnabled"> Audio (4Hz)
+                </label>
+            </div>
+            
+            <div class="control-group">
+                <button id="playBtn" class="btn" disabled>Play</button>
+            </div>
+        </header>
+        
+        <!-- Main content area -->
+        <main id="main-content" class="pdf-container" role="main" aria-label="PDF Display Area">
+            <div class="pdf-display" id="pdfDisplay">
+                <div class="no-pdf" role="status" aria-live="polite">Load a PDF file to begin</div>
+            </div>
+            
+            <!-- Overlay for dots and circles -->
+            <div class="overlay" id="overlay" aria-hidden="true"></div>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
