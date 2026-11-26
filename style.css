@@ -208,6 +208,26 @@ body {
     justify-content: center;
 }
 
+/* Toolbar wrappers are flattened on wide screens so the bar keeps its original single-row layout */
+.toolbar-main,
+.toolbar-more {
+    display: contents;
+}
+
+/* Restore the original desktop left-to-right order of the flattened groups */
+.toolbar-main > .menu-group { order: 1; }
+.toolbar-main > .nav-group { order: 4; }
+.toolbar-main > .play-group { order: 16; }
+.toolbar-more > .control-group { order: 5; }
+.toolbar-more > .mode-group { order: 2; }
+.toolbar-more > .pageview-group { order: 3; }
+.toolbar-more > .help-btn-group { order: 17; }
+
+/* Only used by the compact mobile toolbar */
+.toolbar-toggle-btn {
+    display: none;
+}
+
 .btn {
     background-color: #007bff;
     color: white;
@@ -809,15 +829,172 @@ input[type="checkbox"] {
 }
 
 /* Responsive design */
-@media (max-width: 768px) {
+@media (max-width: 768px), (max-height: 500px) {
     .control-bar {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 8px;
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 6px 8px;
     }
-    
+
     .control-group {
-        justify-content: space-between;
+        justify-content: flex-start;
+    }
+
+    /* Compact toolbar (index.html): essentials on one row, the rest in a toggleable panel */
+    .control-bar--grouped {
+        position: relative;
+        flex-wrap: nowrap;
+    }
+
+    /* Mobile lays each wrapper out in document order; drop the desktop ordering */
+    .toolbar-main > .menu-group,
+    .toolbar-main > .nav-group,
+    .toolbar-main > .play-group,
+    .toolbar-more > .mode-group,
+    .toolbar-more > .pageview-group,
+    .toolbar-more > .control-group,
+    .toolbar-more > .help-btn-group {
+        order: 0;
+    }
+
+    .toolbar-main {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .toolbar-main .menu-group {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    #preloaded {
+        width: 100%;
+        min-width: 0;
+        margin-right: 0 !important;
+        font-size: 16px;
+        min-height: 44px;
+    }
+
+    #prevBtn,
+    #nextBtn {
+        margin: 0 !important;
+        min-width: 44px;
+        min-height: 44px;
+        padding: 8px 10px;
+    }
+
+    #playBtn {
+        min-height: 44px;
+        padding: 8px 14px;
+    }
+
+    .toolbar-toggle-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 44px;
+        min-height: 44px;
+        padding: 0;
+        font-size: 20px;
+        line-height: 1;
+        background-color: #4a4a4a;
+    }
+
+    .toolbar-toggle-btn:hover {
+        background-color: #5a5a5a;
+    }
+
+    .toolbar-toggle-btn[aria-expanded="true"] {
+        background-color: #007bff;
+    }
+
+    .toolbar-more {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        display: none;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px 16px;
+        padding: 14px 12px;
+        background-color: #333;
+        border-top: 1px solid #4d4d4d;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+        max-height: calc(100vh - 90px);
+        overflow-y: auto;
+        z-index: 1001;
+    }
+
+    .control-bar.toolbar-expanded .toolbar-more {
+        display: flex;
+    }
+
+    .toolbar-more .control-group {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 6px;
+    }
+
+    .toolbar-more label {
+        font-size: 15px;
+    }
+
+    .toolbar-more select,
+    .toolbar-more input[type="number"] {
+        font-size: 16px; /* prevents iOS from zooming the page on focus */
+        min-height: 44px;
+    }
+
+    .toolbar-more .btn,
+    .toolbar-more .toggle-emoji {
+        min-height: 44px;
+    }
+
+    .toolbar-more .toggle-emoji {
+        min-width: 44px;
+        font-size: 26px;
+    }
+
+    .toolbar-more .page-input,
+    .toolbar-more .interval-input,
+    .toolbar-more .audio-frequency-input {
+        width: 88px;
+    }
+
+    .toolbar-more #duration {
+        width: 84px !important;
+    }
+
+    .toolbar-more #transparency {
+        width: 76px !important;
+    }
+
+    #cornerCirclesToggle.toggle-emoji {
+        width: 44px !important;
+        height: 44px !important;
+        min-width: 44px !important;
+        min-height: 44px !important;
+    }
+
+    .toolbar-more .help-btn {
+        min-width: 44px;
+        min-height: 44px;
+    }
+}
+
+/* Very narrow phones: keep each label on the same line as its input */
+@media (max-width: 359px) {
+    .toolbar-more .rate-group {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 6px 8px;
+        flex: 0 0 100%;
     }
 }
 

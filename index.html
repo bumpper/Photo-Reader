@@ -46,7 +46,7 @@
     <link rel="icon" type="image/x-icon" href="favicon.png">
     
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=3">
     
     <!-- Preload Critical Resources -->
     <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" as="script">
@@ -96,7 +96,7 @@
     
     <div class="container">
         <!-- Header with semantic markup -->
-        <header class="control-bar" role="banner">
+        <header class="control-bar control-bar--grouped" role="banner">
             <h1 class="visually-hidden">Photo-Reader - PDF Slideshow Viewer</h1>
             <!-- Hidden file controls for logic, but not visible or in flex layout -->
             <div style="width:0;height:0;overflow:hidden;position:absolute;">
@@ -107,7 +107,9 @@
                 <input type="file" id="folderInput" webkitdirectory style="display: none;">
             </div>
             
-            <div class="control-group">
+            <!-- Essential controls: stay on one compact row on small screens -->
+            <div class="toolbar-main">
+            <div class="control-group menu-group">
                 <select id="preloaded" title="Preloaded files for testing" style="margin-right:10px;">
                     <option value="">Menu:</option>
                     <option value=""></option>
@@ -124,11 +126,25 @@
                 </select>
             </div>
             
-            <div class="control-group" title="Toggle between word-by-word and line-by-line display for text files">
+            <div class="control-group nav-group">
+                <button id="prevBtn" class="btn nav-btn" disabled title="Go Back 1 Page" style="margin-left:10px;">◀</button>
+                <button id="nextBtn" class="btn nav-btn" disabled title="Go Forward 1 Page" style="margin-right:20px;">▶</button>
+            </div>
+            
+            <div class="control-group play-group">
+                <button id="playBtn" class="btn" disabled title="Play Slideshow">Play</button>
+            </div>
+
+            <button id="toolbarToggleBtn" class="btn toolbar-toggle-btn" type="button" aria-expanded="false" aria-controls="toolbarMore" title="Show more controls" aria-label="Show more controls">⚙</button>
+            </div>
+            <!-- Secondary controls: collapse into a toggleable panel on small screens -->
+            <div class="toolbar-more" id="toolbarMore">
+            
+            <div class="control-group mode-group" title="Toggle between word-by-word and line-by-line display for text files">
                 <button id="displayModeBtn" class="btn" title="Toggle Word/Line mode">Word</button>
             </div>
             
-            <div class="control-group" title="Number of Pages to display at once">
+            <div class="control-group pageview-group" title="Number of Pages to display at once">
                 <select id="pageView" style="margin-right:10px;">
                     <!--<option value="">Pages</option>-->
                     <option value="1">1</option>
@@ -137,11 +153,6 @@
                 </select>
             </div>
             
-            
-            <div class="control-group">
-                <button id="prevBtn" class="btn nav-btn" disabled title="Go Back 1 Page" style="margin-left:10px;">◀</button>
-                <button id="nextBtn" class="btn nav-btn" disabled title="Go Forward 1 Page" style="margin-right:20px;">▶</button>
-            </div>
             
             <div class="control-group" title="Page Range to use (or word range for TXT files)">
                 <!--<label for="startPage">Start:</label>-->
@@ -179,7 +190,7 @@
                 <span id="centerDotToggle" class="toggle-emoji" title="Place a centered focal point on-screen" role="button" tabindex="0"><span class="icon-center-dot"></span></span>
             </div>
             
-            <div class="control-group" title="Rate of change">
+            <div class="control-group rate-group" title="Rate of change">
                 <label for="interval" style="margin-right:8px;">Interval:</label>
                 <input type="number" id="interval" min="0.00" max="60.00" step="0.01" value="0.20" class="interval-input" style="margin-right:10px;">
                 <label for="duration" style="margin-left:0; margin-right:8px;">Duration:</label>
@@ -198,12 +209,9 @@
                 <label for="audioFrequency" title="Tone Frequency">Hz</label>
             </div>
             
-            <div class="control-group">
-                <button id="playBtn" class="btn" disabled title="Play Slideshow">Play</button>
-            </div>
-            
             <div class="control-group help-btn-group">
                 <a href="help.html" class="btn help-btn" title="Help" aria-label="Help Documentation">?</a>
+            </div>
             </div>
         </header>
         
@@ -229,5 +237,47 @@
     </div>
     
     <script src="script.js?v=2"></script>
+    <script>
+        // Compact mobile toolbar: toggle the secondary controls panel
+        (function () {
+            var bar = document.querySelector('.control-bar');
+            var toggleBtn = document.getElementById('toolbarToggleBtn');
+            if (!bar || !toggleBtn) return;
+
+            var smallScreen = window.matchMedia('(max-width: 768px), (max-height: 500px)');
+
+            function setExpanded(expanded) {
+                bar.classList.toggle('toolbar-expanded', expanded);
+                toggleBtn.setAttribute('aria-expanded', String(expanded));
+                toggleBtn.textContent = expanded ? '✕' : '⚙';
+                toggleBtn.title = expanded ? 'Hide controls' : 'Show more controls';
+                toggleBtn.setAttribute('aria-label', toggleBtn.title);
+            }
+
+            toggleBtn.addEventListener('click', function () {
+                setExpanded(!bar.classList.contains('toolbar-expanded'));
+            });
+
+            document.addEventListener('click', function (event) {
+                if (bar.classList.contains('toolbar-expanded') && !bar.contains(event.target)) {
+                    setExpanded(false);
+                }
+            });
+
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape' && bar.classList.contains('toolbar-expanded')) {
+                    setExpanded(false);
+                }
+            });
+
+            smallScreen.addEventListener('change', function (event) {
+                if (!event.matches) setExpanded(false);
+            });
+
+            document.addEventListener('fullscreenchange', function () {
+                setExpanded(false);
+            });
+        })();
+    </script>
 </body>
 </html>
