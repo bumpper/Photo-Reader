@@ -96,7 +96,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    /* Only transparent diagonal lines, no grey */
+    /* Only transparent diagonal lines, no gray */
     background: repeating-linear-gradient(45deg, transparent 0 4px, rgba(0,0,0,0.10) 4px 8px);
     border-radius: 6px;
     pointer-events: none;
@@ -278,9 +278,9 @@ input[type="checkbox"] {
     margin-right: 5px;
 }
 
-/* Larger grey pipe for vertical guide */
+/* Larger gray pipe for vertical guide */
 .control-group label span[style*="color: white"] {
-    font-size: 28px; /* Make the grey pipe larger */
+    font-size: 28px; /* Make the gray pipe larger */
 }
 
 /* Ensure vertical guide is visible in all modes */
