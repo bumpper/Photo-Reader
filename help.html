@@ -8,6 +8,7 @@
     <meta name="description" content="How to use Photo-Reader: load PDFs, text and images, set the pace, and use the reading guides. Plus photo reading and speed reading background and tips.">
     <meta name="keywords" content="Photo-Reader help, how to use Photo-Reader, photo reading, speed reading, RSVP, PDF slideshow viewer, text slideshow, image slideshow, fullscreen reader, reading guides">
     <meta name="author" content="Photo-Reader">
+    <meta name="app-version" content="1.0.0">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://radius.center/photo-reader/help.html">
 
@@ -186,6 +187,19 @@
             line-height: 1.12;
             margin: 4px 0 12px;
             letter-spacing: -0.01em;
+        }
+
+        .version {
+            display: inline-block;
+            margin: 0 0 10px;
+            padding: 3px 11px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            color: var(--accent);
+            background: var(--note-bg);
+            border: 1px solid var(--note-line);
         }
 
         .lede {
@@ -418,7 +432,7 @@
 
         @media print {
             .topbar { position: static; }
-            .back-btn, .toc, .skip-link { display: none; }
+            .back-btn, .toc, .skip-link, .version { display: none; }
             body { background: #fff; color: #000; }
             .card, .step, .table-wrap { box-shadow: none; }
         }
@@ -433,6 +447,7 @@
     </header>
 
     <main>
+        <p class="version">Version 1.0.0</p>
         <h1>Photo-Reader Help</h1>
         <p class="lede">
             Photo-Reader turns PDFs, Word documents, text files, e-books and folders of images into a

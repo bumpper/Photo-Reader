@@ -1,0 +1,19 @@
+{
+  "name": "Photo-Reader — Slideshow Reader",
+  "short_name": "Photo-Reader",
+  "description": "Hands-free fullscreen slideshow reader for PDFs, text files, e-books and images, with word and line reading modes, pace control and reading guides.",
+  "id": "./",
+  "start_url": "./photo-reader.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#26292e",
+  "theme_color": "#26292e",
+  "categories": ["books", "productivity", "utilities"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

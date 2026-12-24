@@ -7,6 +7,8 @@ match how you want to read.
 **[Open Photo-Reader](https://radius.center/photo-reader/)** · **[Help guide](help.html)** (live at
 https://radius.center/photo-reader/help.html)
 
+Current version: **1.0.0** — see [Version history](#version-history) and the [version badge on the help page](https://radius.center/photo-reader/help.html).
+
 ## Features
 
 - **File formats:** PDF, TXT, DOCX, EPUB, MOBI, and images (WebP, JPG, PNG, GIF, SVG).
@@ -139,10 +141,57 @@ add, but some browsers block the bundled samples (such as the Bible text or the 
 `file://`; the local server avoids that. Your documents and images are opened locally and are never
 uploaded.
 
+## Install it on your own web server
+
+Photo-Reader is static HTML and JavaScript: it needs **no Node.js, PHP, or database** — only **Git** (to fetch the app from GitHub) and a **web server** (Apache, Nginx, or IIS on Windows).
+
+Two installers are included because Windows and Unix systems do not share a built-in scripting runtime — there is no single script that runs out of the box on all three:
+
+| OS | Script | Run it with |
+| --- | --- | --- |
+| Windows | `INSTALL.ps1` | PowerShell (as Administrator, so IIS and `C:\inetpub` can be written): `powershell -ExecutionPolicy Bypass -File .\INSTALL.ps1` |
+| macOS | `INSTALL.sh` | Terminal: `./INSTALL.sh` (or `bash INSTALL.sh`) |
+| Linux | `INSTALL.sh` | Terminal: `./INSTALL.sh` (or `sudo bash INSTALL.sh`) |
+
+Each script:
+
+1. Detects the operating system and package manager (apt, dnf, yum, pacman, zypper, Homebrew, winget/Chocolatey, IIS on Windows).
+2. Checks the pre-requirements — Git and a web server (Apache or Nginx on macOS/Linux, IIS on Windows).
+3. If something is missing, explains that it is needed and asks before installing the latest stable version. If it is already installed, checks whether a newer stable version is available and asks whether you would like to upgrade — the upgrade is optional.
+4. Clones the latest version of the app from `https://github.com/bumpper/Photo-Reader.git` and copies it into the web server's document root in a folder named `photo-reader`, e.g. `/var/www/html/photo-reader`, `/Library/WebServer/Documents/photo-reader`, or `C:\inetpub\wwwroot\photo-reader`.
+5. Prints the installed version, folder, URL (`http://localhost/photo-reader/`), help page and Android APK link when finished.
+
+Options: `--yes` / `-Yes` accept the prompts non-interactively, `--dry-run` / `-DryRun` show what would happen without changing anything, and `--webroot DIR` / `-WebRoot DIR` override the detected document root. `INSTALL.sh` also accepts `--server apache|nginx`.
+
+## Android app
+
+`photo-reader.apk` is the Photo-Reader web app wrapped as an Android Trusted Web Activity, pointing at `https://radius.center/photo-reader/`. It opens full-screen without browser controls and always shows the live site, so web updates appear in the installed app automatically. The APK's `versionName` mirrors the web app's version (`VERSION`) and its `versionCode` is `major*10000 + minor*100 + patch` (so 1.0.0 → 10000).
+
+To install on a phone, open `https://radius.center/photo-reader/photo-reader.apk` in the phone's browser (or copy the file over), tap it, allow "Install unknown apps" for the browser or file manager, and install. With USB debugging: `adb install -r photo-reader.apk`.
+
+The build project lives outside this repository, in `../photo-reader-android/` (signing keystore, `gen.js`, `build-apk.sh`). Run `./build-apk.sh` there after bumping `VERSION` to rebuild and copy a fresh `photo-reader.apk` here. The first install also needs the `assetlinks.json` entry merged into `https://radius.center/.well-known/assetlinks.json` so Android opens the app standalone instead of in a browser tab.
+
+## iOS app
+
+An `.ipa` cannot be built on Windows: Apple requires Xcode on macOS plus code signing, and sideloading only via tools such as Sideloadly or AltStore with an Apple ID. `photo-reader.ipa` is therefore not built yet and will be added from a macOS machine. In the meantime the web app works in Safari and can be added to the Home Screen.
+
 ## Desktop build
 
 The `tauri/` folder contains the Tauri wrapper used to package Photo-Reader as a desktop
 application. See [`tauri/README.md`](tauri/README.md) and the build instructions in that folder.
+
+## Version history
+
+Versioning is semantic (`MAJOR.MINOR.PATCH`): new features bump the minor version, fixes and housekeeping bump the patch version. `VERSION` is the source of truth. On every update, the same number must be updated in all of these places:
+
+1. `VERSION`
+2. The **Current version** line at the top of this README (`Current version: **X.Y.Z**`) and a new row in the [Version history](#version-history) table
+3. The version badge at the top of `help.html` and the `app-version` meta tags in `photo-reader.html` and `help.html`
+4. The Android `versionName` (rebuilt via `../photo-reader-android/build-apk.sh`, which reads `VERSION`)
+
+| Version | Date | Changes |
+| --- | --- | --- |
+| 1.0.0 | 2026-12-23 | First versioned release: fullscreen PDF/text/e-book/image slideshow with Word (RSVP) and Line modes, multi-page view, timing and reading guides; phone-friendly collapsible toolbar; revamped help guide (usage, photo reading, speed reading); US English; SEO; version tracking, Android APK and installers |
 
 ## License
 
