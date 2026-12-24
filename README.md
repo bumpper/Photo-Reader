@@ -7,7 +7,7 @@ match how you want to read.
 **[Open Photo-Reader](https://radius.center/photo-reader/)** · **[Help guide](help.html)** (live at
 https://radius.center/photo-reader/help.html)
 
-Current version: **1.0.0** — see [Version history](#version-history) and the [version badge on the help page](https://radius.center/photo-reader/help.html).
+Current version: **1.0.1** — see [Version history](#version-history) and the [version badge on the help page](https://radius.center/photo-reader/help.html).
 
 ## Features
 
@@ -169,11 +169,11 @@ Options: `--yes` / `-Yes` accept the prompts non-interactively, `--dry-run` / `-
 
 To install on a phone, open `https://radius.center/photo-reader/photo-reader.apk` in the phone's browser (or copy the file over), tap it, allow "Install unknown apps" for the browser or file manager, and install. With USB debugging: `adb install -r photo-reader.apk`.
 
-The build project lives outside this repository, in `../photo-reader-android/` (signing keystore, `gen.js`, `build-apk.sh`). Run `./build-apk.sh` there after bumping `VERSION` to rebuild and copy a fresh `photo-reader.apk` here. The first install also needs the `assetlinks.json` entry merged into `https://radius.center/.well-known/assetlinks.json` so Android opens the app standalone instead of in a browser tab.
+The build project lives in `photo-reader-android/` inside this folder (local only, listed in `.gitignore`): signing keystore, `gen.js`, `build-apk.sh`. Run `./build-apk.sh` there after bumping `VERSION` to rebuild and copy a fresh `photo-reader.apk` here. The first install also needs the `assetlinks.json` entry merged into `https://radius.center/.well-known/assetlinks.json` so Android opens the app standalone instead of in a browser tab.
 
 ## iOS app
 
-An `.ipa` cannot be built on Windows: Apple requires Xcode on macOS plus code signing, and sideloading only via tools such as Sideloadly or AltStore with an Apple ID. `photo-reader.ipa` is therefore not built yet and will be added from a macOS machine. In the meantime the web app works in Safari and can be added to the Home Screen.
+An `.ipa` cannot be built on Windows: Apple requires Xcode on macOS plus code signing, and sideloading only via tools such as Sideloadly or AltStore with an Apple ID. `photo-reader-ios/` (inside this folder, local only and listed in `.gitignore`) holds the WKWebView Xcode project the `.ipa` will be built from: `center.radius.photoreader`, iOS 16+, iPhone and iPad, loading `https://radius.center/photo-reader/photo-reader.html`. On a Mac, run `photo-reader-ios/build-ipa.sh`, which reads `VERSION`, builds an unsigned IPA and copies it into this folder as `photo-reader.ipa`. The IPA must then be signed with an Apple developer certificate (Xcode or a sideloading tool) before it can be installed on a device. In the meantime the web app works in Safari and can be added to the Home Screen.
 
 ## Desktop build
 
@@ -187,11 +187,13 @@ Versioning is semantic (`MAJOR.MINOR.PATCH`): new features bump the minor versio
 1. `VERSION`
 2. The **Current version** line at the top of this README (`Current version: **X.Y.Z**`) and a new row in the [Version history](#version-history) table
 3. The version badge at the top of `help.html` and the `app-version` meta tags in `photo-reader.html` and `help.html`
-4. The Android `versionName` (rebuilt via `../photo-reader-android/build-apk.sh`, which reads `VERSION`)
+4. The Android `versionName` (via `photo-reader-android/build-apk.sh`, which reads `VERSION`)
+5. The iOS `MARKETING_VERSION` / `CURRENT_PROJECT_VERSION` (via `photo-reader-ios/build-ipa.sh`, which reads `VERSION` — run on macOS)
 
 | Version | Date | Changes |
 | --- | --- | --- |
 | 1.0.0 | 2026-12-23 | First versioned release: fullscreen PDF/text/e-book/image slideshow with Word (RSVP) and Line modes, multi-page view, timing and reading guides; phone-friendly collapsible toolbar; revamped help guide (usage, photo reading, speed reading); US English; SEO; version tracking, Android APK and installers |
+| 1.0.1 | 2026-12-23 | Housekeeping: `photo-reader-android/` and new `photo-reader-ios/` iOS project (WKWebView scaffold for `photo-reader.ipa`) live inside the app folder and are listed in `.gitignore`; Android build scripts and docs updated for the new paths; APK rebuilt |
 
 ## License
 
