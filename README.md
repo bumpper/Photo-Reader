@@ -24,7 +24,8 @@ Current version: **1.0.1** — see [Version history](#version-history) and the [
 - **Remembers your settings** in the browser. Files are opened locally and never uploaded.
 - **Phone-friendly toolbar:** Menu, prev/next, Play and a gear button that opens the remaining
   controls in a panel.
-- **Desktop build:** a Tauri wrapper lives in [`tauri/`](tauri/).
+- **Desktop app:** a Tauri 2 wrapper lives in [`tauri/`](tauri/) — stand-alone Windows `.exe`,
+  Linux binary/`.deb`/`.rpm`, and macOS `.dmg` builds for x86-64 and ARM64.
 
 ## Quick start
 
@@ -175,10 +176,35 @@ The build project lives in `photo-reader-android/` inside this folder (local onl
 
 An `.ipa` cannot be built on Windows: Apple requires Xcode on macOS plus code signing, and sideloading only via tools such as Sideloadly or AltStore with an Apple ID. `photo-reader-ios/` (inside this folder, local only and listed in `.gitignore`) holds the WKWebView Xcode project the `.ipa` will be built from: `center.radius.photoreader`, iOS 16+, iPhone and iPad, loading `https://radius.center/photo-reader/photo-reader.html`. On a Mac, run `photo-reader-ios/build-ipa.sh`, which reads `VERSION`, builds an unsigned IPA and copies it into this folder as `photo-reader.ipa`. The IPA must then be signed with an Apple developer certificate (Xcode or a sideloading tool) before it can be installed on a device. In the meantime the web app works in Safari and can be added to the Home Screen.
 
-## Desktop build
+## Desktop app
 
-The `tauri/` folder contains the Tauri wrapper used to package Photo-Reader as a desktop
-application. See [`tauri/README.md`](tauri/README.md) and the build instructions in that folder.
+The `tauri/` folder contains the Tauri 2 desktop app (CLI 2.13.1, `tauri` 2.13.1,
+`tauri-build` 2.8.1, `tauri-plugin-shell` 2.6.0). It embeds the web app inside the native web
+view and works fully offline. The build artifacts are saved in this folder (the same directory
+as `index.html`), named after the app folder; ARM64 builds add the suffix `-arm64`:
+
+| Platform | Architecture | Files in this folder |
+| --- | --- | --- |
+| Windows | x86-64 | `photo-reader.exe` (stand-alone executable) |
+| Windows | ARM64 | `photo-reader-arm64.exe` (stand-alone executable) |
+| Linux | x86-64 | `photo-reader` (binary), `photo-reader.deb`, `photo-reader.rpm` |
+| Linux | ARM64 | `photo-reader-arm64` (binary), `photo-reader-arm64.deb`, `photo-reader-arm64.rpm` |
+| macOS | Intel | `photo-reader.dmg` |
+| macOS | Apple Silicon | `photo-reader-arm64.dmg` |
+
+- The Windows builds are single stand-alone `.exe` files (`tauri build --no-bundle`); they need
+  no installer and use the WebView2 runtime included with Windows 10/11.
+- The Linux builds are made on the radius VPS inside the prepared Ubuntu 24.04 Docker build
+  container (`dominos-tauri-build`), x86-64 natively and ARM64 cross-compiled against the
+  container's isolated `/opt/arm64-sysroot`.
+- The macOS `.dmg` files are built on a Mac with `npm run build:macos:x64` / `npm run
+  build:macos:arm64`; they are added here once built (no placeholder files are created).
+- The build version mirrors `VERSION`. Whenever the web app is updated, bump `VERSION`, refresh
+  the embedded copy and version fields with `tauri/scripts/sync-web.sh`, and rebuild every
+  desktop build (x86-64 and ARM64) so they stay in sync with the web app.
+
+Full build instructions, including the Windows ARM64, Linux VPS and Linux ARM64 recipes and
+the macOS commands, are in [`tauri/README.md`](tauri/README.md).
 
 ## Version history
 
@@ -189,11 +215,12 @@ Versioning is semantic (`MAJOR.MINOR.PATCH`): new features bump the minor versio
 3. The version badge at the top of `help.html` and the `app-version` meta tags in `photo-reader.html` and `help.html`
 4. The Android `versionName` (via `photo-reader-android/build-apk.sh`, which reads `VERSION`)
 5. The iOS `MARKETING_VERSION` / `CURRENT_PROJECT_VERSION` (via `photo-reader-ios/build-ipa.sh`, which reads `VERSION` — run on macOS)
+6. The Tauri desktop project: run `tauri/scripts/sync-web.sh` (reads `VERSION` and updates `tauri/src/`, `package.json`, `package-lock.json`, `src-tauri/Cargo.toml`, `src-tauri/Cargo.lock` and `src-tauri/tauri.conf.json`) and rebuild the desktop artifacts in this folder: Windows x86-64 and ARM64 `.exe`, Linux x86-64 and ARM64 binary/`.deb`/`.rpm` on the VPS, and macOS `.dmg` on a Mac
 
 | Version | Date | Changes |
 | --- | --- | --- |
 | 1.0.0 | 2026-12-23 | First versioned release: fullscreen PDF/text/e-book/image slideshow with Word (RSVP) and Line modes, multi-page view, timing and reading guides; phone-friendly collapsible toolbar; revamped help guide (usage, photo reading, speed reading); US English; SEO; version tracking, Android APK and installers |
-| 1.0.1 | 2026-12-23 | Housekeeping: `photo-reader-android/` and new `photo-reader-ios/` iOS project (WKWebView scaffold for `photo-reader.ipa`) live inside the app folder and are listed in `.gitignore`; Android build scripts and docs updated for the new paths; APK rebuilt |
+| 1.0.1 | 2026-12-23 | Housekeeping: `photo-reader-android/` and new `photo-reader-ios/` iOS project (WKWebView scaffold for `photo-reader.ipa`) live inside the app folder and are listed in `.gitignore`; Android build scripts and docs updated for the new paths; APK rebuilt. Desktop refresh: Tauri updated to latest stable (CLI/`tauri` 2.13.1, `tauri-build` 2.8.1, `tauri-plugin-shell` 2.6.0), `tauri/` refreshed with the current web app and version synced to `VERSION` via `scripts/sync-web.sh`, stand-alone Windows exes for x86-64 and ARM64, Linux x86-64 and ARM64 binary/`.deb`/`.rpm` built on the VPS, macOS build instructions added (DMGs pending a build on a Mac); `-arm64` suffix and rebuild-on-update rules documented |
 
 ## License
 

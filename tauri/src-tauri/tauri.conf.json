@@ -1,17 +1,16 @@
 {
   "$schema": "https://schema.tauri.app/config/2.0",
   "productName": "Photo-Reader",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "identifier": "center.radius.photoreader",
   "build": {
     "beforeDevCommand": "",
     "beforeBuildCommand": "",
-    "devUrl": "../src",
     "frontendDist": "../src"
   },
   "bundle": {
     "active": true,
-    "targets": ["msi", "nsis", "deb", "rpm", "dmg", "app"],
+    "targets": "all",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
@@ -28,8 +27,10 @@
       },
       "nsis": {
         "installerIcon": "icons/icon.ico",
-        "installMode": "perUser",
-        "languages": ["en-US"],
+        "installMode": "currentUser",
+        "languages": [
+          "en-US"
+        ],
         "displayLanguageSelector": false
       }
     },
@@ -51,10 +52,10 @@
     },
     "resources": [],
     "externalBin": [],
-    "copyright": "Copyright © 2025 Radius.Center",
+    "copyright": "Copyright © 2026 Radius.Center",
     "category": "Utility",
-    "shortDescription": "Advanced PDF & Text Slideshow Viewer",
-    "longDescription": "Powerful web-based PDF and text slideshow viewer with multi-page display, fullscreen presentation mode, word-by-word text display, and customizable timing controls. Perfect for presentations, document review, speed reading, and file navigation."
+    "shortDescription": "Hands-free fullscreen PDF, text, e-book and image slideshow viewer",
+    "longDescription": "Photo-Reader turns PDFs, Word documents, text files, e-books and folders of images into a hands-free fullscreen slideshow, with Word (RSVP) and Line reading modes, 1–3 pages per view, pacing, reading guides and bundled samples."
   },
   "app": {
     "windows": [
@@ -73,7 +74,9 @@
       "csp": null,
       "assetProtocol": {
         "enable": true,
-        "scope": ["**"]
+        "scope": [
+          "**"
+        ]
       }
     }
   }

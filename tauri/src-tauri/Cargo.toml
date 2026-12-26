@@ -1,18 +1,18 @@
 [package]
 name = "photo-reader"
-version = "1.0.0"
-description = "Advanced PDF & Text Slideshow Viewer - Multi-Page Display Tool"
+version = "1.0.1"
+description = "Photo-Reader — hands-free fullscreen slideshow viewer for PDFs, Word documents, text files, e-books and images"
 authors = ["Radius.Center"]
 license = "MIT"
 repository = ""
 edition = "2021"
 
 [build-dependencies]
-tauri-build = { version = "2.0", features = [] }
+tauri-build = { version = "2.8.1", features = [] }
 
 [dependencies]
-tauri = { version = "2.0", features = ["protocol-asset"] }
-tauri-plugin-shell = "2.0"
+tauri = { version = "2.13.1", features = ["protocol-asset"] }
+tauri-plugin-shell = "2.6.0"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 
@@ -22,7 +22,7 @@ custom-protocol = ["tauri/custom-protocol"]
 
 [profile.release]
 panic = "abort"
-codegen-units = 1
-lto = true
+codegen-units = 16
+lto = "thin"
 opt-level = "s"
 strip = true

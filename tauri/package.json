@@ -1,14 +1,18 @@
 {
   "name": "photo-reader",
-  "version": "1.0.0",
-  "description": "Advanced PDF & Text Slideshow Viewer - Multi-Page Display Tool",
+  "version": "1.0.1",
+  "description": "Photo-Reader — hands-free fullscreen slideshow viewer for PDFs, Word documents, text files, e-books and images",
   "scripts": {
     "tauri": "tauri",
     "dev": "tauri dev",
     "build": "tauri build",
-    "build:windows": "tauri build --target x86_64-pc-windows-msvc",
-    "build:linux": "tauri build --target x86_64-unknown-linux-gnu",
-    "build:macos": "tauri build --target x86_64-apple-darwin"
+    "build:windows": "tauri build --no-bundle",
+    "build:windows:arm64": "tauri build --no-bundle --target aarch64-pc-windows-msvc",
+    "build:linux": "tauri build --bundles deb,rpm",
+    "build:linux:arm64": "tauri build --target aarch64-unknown-linux-gnu --bundles deb,rpm",
+    "build:macos": "tauri build --bundles app,dmg",
+    "build:macos:x64": "tauri build --target x86_64-apple-darwin --bundles app,dmg",
+    "build:macos:arm64": "tauri build --target aarch64-apple-darwin --bundles app,dmg"
   },
   "keywords": [
     "pdf-viewer",
@@ -20,6 +24,6 @@
   "author": "Radius.Center",
   "license": "MIT",
   "devDependencies": {
-    "@tauri-apps/cli": "^2.0.0"
+    "@tauri-apps/cli": "^2.13.1"
   }
 }
